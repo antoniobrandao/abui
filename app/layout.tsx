@@ -1,10 +1,12 @@
-import type { Metadata } from "next"
+import type { Metadata, Viewport } from "next"
 import { Analytics } from "@vercel/analytics/react"
 import "./globals.css"
 import { Providers } from "@/components/providers"
 import { Toaster } from "@/components/ui/sonner"
 import { Geist, Geist_Mono } from "next/font/google"
 import ClientLayout from "./client-layout"
+import { siteConfig } from "@/lib/site"
+import { ogImage, ogImageUrl, SiteJsonLd } from "@/lib/seo"
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -16,33 +18,51 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 })
 
-const title = "ABUI"
-const description = "Components, blocks, and utilities by Antonio Brandao."
+const homeOgTitle = siteConfig.name
+const homeOgDescription = "Components, blocks, and utilities for shadcn/ui by Antonio Brandao."
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${title} | ${description}`,
-    template: "%s | ABUI",
+    default: siteConfig.title,
+    template: `%s | ${siteConfig.name}`,
   },
-  description,
-  metadataBase: new URL(process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000"),
+  description: siteConfig.description,
+  applicationName: siteConfig.name,
+  keywords: [...siteConfig.keywords],
+  authors: [{ name: siteConfig.author.name, url: siteConfig.author.url }],
+  creator: siteConfig.author.name,
+  publisher: siteConfig.author.name,
+  alternates: { canonical: "/" },
   manifest: "/site.webmanifest",
-  // manifest: `${process.env.NEXT_PUBLIC_BASE_URL}/site.webmanifest`,
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+  },
   openGraph: {
-    images: [
-      {
-        url: `/og?title=${encodeURIComponent(title)}&description=${encodeURIComponent(description)}`,
-      },
-    ],
+    type: "website",
+    siteName: siteConfig.name,
+    locale: "en_US",
+    url: "/",
+    title: siteConfig.title,
+    description: siteConfig.description,
+    images: [ogImage(homeOgTitle, homeOgDescription)],
   },
   twitter: {
     card: "summary_large_image",
-    images: [
-      {
-        url: `/og?title=${encodeURIComponent(title)}&description=${encodeURIComponent(description)}`,
-      },
-    ],
+    creator: siteConfig.author.twitter,
+    title: siteConfig.title,
+    description: siteConfig.description,
+    images: [ogImageUrl(homeOgTitle, homeOgDescription)],
   },
+}
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
+  ],
 }
 
 export default function RootLayout({
@@ -52,6 +72,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        <SiteJsonLd />
+      </head>
       <body className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased bg-background`}>
         <Providers>
           <ClientLayout>{children}</ClientLayout>

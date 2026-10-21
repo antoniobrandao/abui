@@ -14,8 +14,8 @@ export function RegistryItemHeader({ registryItem, source }: RegistryItemHeaderP
   return (
     <div className="flex flex-col gap-4 items-start w-full p-6 border-b">
       <div className="flex flex-col items-start gap-2">
-        <div className="text-sm line-clamp-1 font-medium">{registryItem.title}</div>
-        <div className="text-sm text-muted-foreground line-clamp-1 hidden lg:flex">{registryItem.description}</div>
+        <h1 className="text-sm line-clamp-1 font-medium">{registryItem.title}</h1>
+        <p className="text-sm text-muted-foreground line-clamp-1 hidden lg:flex">{registryItem.description}</p>
       </div>
       <div className="flex gap-2">
         <OpenInV0 name={registryItem.name} className="w-fit" />

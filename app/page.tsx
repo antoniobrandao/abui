@@ -11,6 +11,7 @@ export default function Home() {
   return (
     <PageWithBreadcrumbs>
       <Content className="flex flex-col gap-10">
+        <h1 className="sr-only">ABUI: components, blocks, and utilities for shadcn/ui</h1>
         <p className="text-muted-foreground max-w-[500px] mt-6">
           A shadcn-compatible registry of reusable components, blocks, and utilities conforming to Vercel&apos;s{" "}
           <Link href="https://www.components.build" className="text-primary hover:underline">

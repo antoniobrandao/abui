@@ -20,6 +20,14 @@ You can then add items using the following command:
 npx shadcn@latest add @abui/spinner
 ```
 
+## For LLMs and agents
+
+- [`/llms.txt`](https://www.abui.io/llms.txt): a concise index of every item with its description, docs URL, and install command.
+- [`/llms-full.txt`](https://www.abui.io/llms-full.txt): the same index expanded with each item's dependencies and full source code.
+- [`/r/registry.json`](https://www.abui.io/r/registry.json) and `/r/{name}.json`: the machine-readable shadcn registry.
+
+Both text files are generated from `registry.json` at build time, so they never drift from the registry.
+
 ## Development
 
 Clone the repository, then install the dependencies and run the development server.
