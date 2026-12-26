@@ -170,7 +170,7 @@ export default function Page() {
                   line to show the current position.
                 </p>
                 <div className="p-4 border rounded-lg bg-muted/30">
-                  <p className="text-sm text-muted-foreground">
+                  <p className="text-sm text-muted-foreground max-w-[52ch]">
                     👉 Look at the TOC on the right side of this page - toggle between variants to see the difference!
                   </p>
                 </div>
@@ -206,7 +206,7 @@ export default function Page() {
                   <p className="text-muted-foreground text-sm mb-2">
                     The main context provider that manages active anchor state.
                   </p>
-                  <ul className="text-muted-foreground space-y-1 text-sm ml-4">
+                  <ul className="max-w-[52ch] text-muted-foreground space-y-1 text-sm ml-4">
                     <li>
                       <code className="code-text">toc</code> - <code>TOCItemType[]</code> - Array of TOC items
                       (required)
@@ -226,7 +226,7 @@ export default function Page() {
                   <p className="text-muted-foreground text-sm mb-2">
                     Renders the TOC list with the selected variant style.
                   </p>
-                  <ul className="text-muted-foreground space-y-1 text-sm ml-4">
+                  <ul className="max-w-[52ch] text-muted-foreground space-y-1 text-sm ml-4">
                     <li>
                       <code className="code-text">variant</code> - <code>&quot;default&quot; | &quot;clerk&quot;</code>{" "}
                       - Visual style variant (default: &quot;default&quot;)

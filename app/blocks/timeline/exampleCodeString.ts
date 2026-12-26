@@ -79,6 +79,7 @@ export default function Page() {
           max={100}
           step={1}
           defaultValue={[percentageInView]}
+          aria-label="Zoom level"
           onValueChange={(value: number[]) => setPercentageInView(value[0])}
         />
       </div>
@@ -132,10 +133,12 @@ export default function Page() {
                 {(slot: TimelineSlotData) => (
                   <TimelineSlot
                     slot={slot}
-                    className={cn("gap-0 flex flex-col items-start justify-center px-2 bg-background dark:bg-zinc-900")}
+                    className={cn(
+                      "gap-0 flex flex-col items-start justify-center px-2 border bg-background dark:bg-zinc-900",
+                      getSlotBorderColorClass(slot.type),
+                    )}
                   >
-                    <div className={cn(getSlotBgColorClass(slot.type), "w-1 h-full absolute top-0 left-0")} />
-                    <div className="p-1 h-full flex flex-col justify-between">
+                                        <div className="p-1 h-full flex flex-col justify-between">
                       <TimelineSlotLabel className={cn(getSlotTextColorClass(slot.type))}>
                         {slot.title}
                       </TimelineSlotLabel>
@@ -169,23 +172,23 @@ function timeToMinutes(time: string): number {
 }
 
 // Styling helper
-function getSlotBgColorClass(type: string): string {
+function getSlotBorderColorClass(type: string): string {
   const colors = {
-    meeting: "bg-blue-500",
-    workshop: "bg-emerald-500",
-    break: "bg-purple-500",
-    review: "bg-amber-500",
+    meeting: "border-blue-500/50",
+    workshop: "border-emerald-500/50",
+    break: "border-purple-500/50",
+    review: "border-amber-500/50",
   }
-  return colors[type as keyof typeof colors] || "bg-foreground"
+  return colors[type as keyof typeof colors] || "border-border"
 }
 function getSlotTextColorClass(type: string): string {
   const colors = {
-    meeting: "text-blue-500",
-    workshop: "text-emerald-500",
-    break: "text-purple-500",
-    review: "text-amber-500",
+    meeting: "text-blue-700 dark:text-blue-300",
+    workshop: "text-emerald-700 dark:text-emerald-300",
+    break: "text-purple-700 dark:text-purple-300",
+    review: "text-amber-700 dark:text-amber-300",
   }
-  return colors[type as keyof typeof colors] || "text-gray-500"
+  return colors[type as keyof typeof colors] || "text-muted-foreground"
 }
 
 // Demo Data

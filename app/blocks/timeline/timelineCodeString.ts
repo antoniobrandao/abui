@@ -8,7 +8,9 @@ import {
   DragOverlay,
   useSensor,
   useSensors,
-  PointerSensor,
+  MouseSensor,
+  TouchSensor,
+  KeyboardSensor,
   closestCenter,
   useDraggable,
   useDroppable,
@@ -39,6 +41,8 @@ export interface TimelineConfig {
   endHour: number
   snapIntervalMinutes?: number
   columnWidth?: number
+  /** Lower bound for the horizontal scale. Below it the grid scrolls instead of squeezing slots together (default 1). */
+  minPixelsPerMinute?: number
 }
 
 /* ============================================================================
@@ -144,7 +148,8 @@ export function TimelineProvider({
 
   // Calculate timeline dimensions
   const totalMinutes = (config.endHour - config.startHour) * 60
-  const basePixelsPerMinute = viewportWidth > 0 ? viewportWidth / totalMinutes : 10
+  const minPixelsPerMinute = config.minPixelsPerMinute ?? 1
+  const basePixelsPerMinute = viewportWidth > 0 ? Math.max(viewportWidth / totalMinutes, minPixelsPerMinute) : 10
   const pixelsPerMinute = basePixelsPerMinute * (100 / percentageInView)
   const timelineWidth = totalMinutes * pixelsPerMinute
 
@@ -198,9 +203,15 @@ export function Timeline({ slots, rows, children, className }: TimelineProps) {
   const [mousePosition, setMousePosition] = useState<{ x: number; y: number } | null>(null)
 
   const sensors = useSensors(
-    useSensor(PointerSensor, {
+    useSensor(MouseSensor, {
       activationConstraint: { distance: 8 },
     }),
+    // Touch: press and hold to pick a slot up, so a plain swipe still scrolls the timeline and the page.
+    useSensor(TouchSensor, {
+      activationConstraint: { delay: 200, tolerance: 8 },
+    }),
+    // Space/Enter picks a slot up, arrow keys move it, Space/Enter drops, Escape cancels.
+    useSensor(KeyboardSensor),
   )
 
   const snapInterval = config.snapIntervalMinutes || 15
@@ -502,7 +513,7 @@ export function TimelineRow({
       data-state={isHovered ? (isValidDrop ? "hover-valid" : "hover-invalid") : "idle"}
       className={cn(
         "flex border-b h-12",
-        isHovered && isValidDrop && "ring-2 ring-inset ring-blue-500",
+        isHovered && isValidDrop && "ring-2 ring-inset ring-primary",
         isHovered && !isValidDrop && "ring-2 ring-inset ring-red-500",
         className,
       )}
@@ -639,7 +650,7 @@ export function TimelineSlot({ slot, children, className, asChild, ...props }: T
   )
 
   return (
-    <div ref={setNodeRef} {...listeners} {...attributes} className="absolute" style={style}>
+    <div ref={setNodeRef} {...listeners} {...attributes} className="absolute touch-manipulation" style={style}>
       {/* Always render slot content normally */}
       {slotContent}
 
@@ -705,7 +716,7 @@ function TimelineMouseIndicator({ mouseX, time }: { mouseX: number; time: string
       style={{ left: \`\${mouseX}px\` }}
     >
       <div className="absolute top-0 bottom-0 w-px bg-accent left-0" />
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 bg-accent text-accent-foreground px-3 py-1.5 rounded text-sm font-semibold whitespace-nowrap shadow-md">
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 bg-accent text-accent-foreground px-2 py-1 rounded text-xs font-semibold whitespace-nowrap shadow-md">
         {time}
       </div>
     </div>
@@ -747,9 +758,10 @@ export function TimelineDropRegion({ startTime, duration }: TimelineDropRegionPr
 
 interface TimelineCurrentTimeProps {
   className?: string
+  nowLabel?: string
 }
 
-export function TimelineCurrentTime({ className }: TimelineCurrentTimeProps) {
+export function TimelineCurrentTime({ className, nowLabel = "Now" }: TimelineCurrentTimeProps) {
   const { config, pixelsPerMinute } = useTimeline()
   const columnWidth = config.columnWidth || 112
 
@@ -771,11 +783,11 @@ export function TimelineCurrentTime({ className }: TimelineCurrentTimeProps) {
   return (
     <div
       data-slot="timeline-current-time"
-      className={cn("absolute top-0 bottom-0 w-0.5 bg-red-500 pointer-events-none z-[15]", className)}
+      className={cn("absolute top-0 bottom-0 w-0.5 bg-secondary pointer-events-none z-[15]", className)}
       style={{ left: \`\${position}px\` }}
     >
-      <div className="absolute -top-6 left-1/2 -translate-x-1/2 bg-red-500 text-foreground px-2 py-1 rounded text-xs font-medium whitespace-nowrap shadow-md">
-        Agora: {minutesToTime(currentMinutes)}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 bg-secondary text-foreground px-2 py-1 rounded text-xs font-medium whitespace-nowrap shadow-md z-50">
+        {nowLabel}: {minutesToTime(currentMinutes)}
       </div>
     </div>
   )

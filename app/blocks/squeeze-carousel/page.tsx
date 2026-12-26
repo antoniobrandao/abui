@@ -167,7 +167,9 @@ function Example({
   onActiveIndexChange,
   imageHeight,
   borderRadius,
+  label,
 }: {
+  label: string
   items: ExampleItem[]
   activeIndex?: number
   onActiveIndexChange?: (index: number) => void
@@ -176,6 +178,7 @@ function Example({
 }) {
   return (
     <SqueezeCarousel
+      aria-label={label}
       items={items}
       activeIndex={activeIndex}
       onActiveIndexChange={onActiveIndexChange}
@@ -234,19 +237,19 @@ export default function Page() {
             <div className="w-full flex flex-col gap-12">
               <div className="flex flex-col gap-4" id="demo">
                 <div className="text-sm font-medium">Demo</div>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-muted-foreground max-w-[52ch]">
                   Hover a column to stretch it, click one to make it active, or use the arrows. Clicking the revealed
                   card opens its link, just like the button. Resize below 640px to see the scroll-snap mobile layout.
                   Photos by Unsplash.
                 </p>
                 <div className="w-full py-6">
-                  <Example items={exampleItems} />
+                  <Example label="Squeeze carousel demo" items={exampleItems} />
                 </div>
               </div>
 
               <div className="flex flex-col gap-4" id="controlled">
                 <div className="text-sm font-medium">Controlled</div>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-muted-foreground max-w-[52ch]">
                   Pass <code className="code-text">activeIndex</code> and{" "}
                   <code className="code-text">onActiveIndexChange</code> to own the state. The canvas animates along the
                   shortest path around the loop.
@@ -265,6 +268,7 @@ export default function Page() {
                 </div>
                 <div className="w-full py-6">
                   <Example
+                    label="Controlled squeeze carousel"
                     items={exampleItems}
                     activeIndex={controlledIndex}
                     onActiveIndexChange={setControlledIndex}
@@ -275,12 +279,17 @@ export default function Page() {
 
               <div className="flex flex-col gap-4" id="viewport-height">
                 <div className="text-sm font-medium">Viewport height &amp; radius</div>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-muted-foreground max-w-[52ch]">
                   <code className="code-text">imageHeight={"{50}"}</code> makes the images exactly 50svh tall on desktop
                   and mobile, and <code className="code-text">borderRadius={"{16}"}</code> rounds the cards.
                 </p>
                 <div className="w-full py-6">
-                  <Example items={exampleItems} imageHeight={50} borderRadius={16} />
+                  <Example
+                    label="Squeeze carousel with viewport height and radius"
+                    items={exampleItems}
+                    imageHeight={50}
+                    borderRadius={16}
+                  />
                 </div>
                 <CodeBlockComponent
                   code={[
@@ -410,10 +419,10 @@ export default function Page() {
                 <div className="space-y-6">
                   <div className="space-y-2" id="squeezecarousel-props">
                     <h3 className="font-mono text-sm font-medium">SqueezeCarousel</h3>
-                    <p className="text-sm text-muted-foreground">
+                    <p className="text-sm text-muted-foreground max-w-[52ch]">
                       Extends <code className="code-text">React.ComponentProps&lt;&quot;section&quot;&gt;</code>.
                     </p>
-                    <ul className="text-muted-foreground space-y-1 text-sm ml-4">
+                    <ul className="max-w-[52ch] text-muted-foreground space-y-1 text-sm ml-4">
                       <li>
                         <code className="code-text">items</code> - SqueezeCarouselItem[] (required) - Items to show.
                         Keep the reference stable; a new array re-creates the canvas engine
@@ -458,7 +467,7 @@ export default function Page() {
 
                   <div className="space-y-2" id="item-props">
                     <h3 className="font-mono text-sm font-medium">SqueezeCarouselItem</h3>
-                    <ul className="text-muted-foreground space-y-1 text-sm ml-4">
+                    <ul className="max-w-[52ch] text-muted-foreground space-y-1 text-sm ml-4">
                       <li>
                         <code className="code-text">id</code> - string (required) - Stable key
                       </li>
@@ -486,7 +495,7 @@ export default function Page() {
                         while the card is collapsed, positive moves the image left (default: 0)
                       </li>
                     </ul>
-                    <p className="text-sm text-muted-foreground">
+                    <p className="text-sm text-muted-foreground max-w-[52ch]">
                       Extend the type with your own fields (description, cta, href) and read them in the render
                       function.
                     </p>
@@ -494,7 +503,7 @@ export default function Page() {
 
                   <div className="space-y-2" id="subcomponent-props">
                     <h3 className="font-mono text-sm font-medium">Sub-components</h3>
-                    <ul className="text-muted-foreground space-y-1 text-sm ml-4">
+                    <ul className="max-w-[52ch] text-muted-foreground space-y-1 text-sm ml-4">
                       <li>
                         <code className="code-text">SqueezeCarouselHeader</code>,{" "}
                         <code className="code-text">Heading</code>, <code className="code-text">Controls</code>,{" "}
@@ -549,7 +558,7 @@ export default function Page() {
 
               <div id="keyboard">
                 <h2 className="text-lg font-semibold mb-2">Keyboard</h2>
-                <ul className="text-muted-foreground space-y-1 text-sm ml-4">
+                <ul className="max-w-[52ch] text-muted-foreground space-y-1 text-sm ml-4">
                   <li>
                     <code className="code-text">Tab</code> - Previous, Next, then the active item&apos;s action only
                   </li>
@@ -569,7 +578,7 @@ export default function Page() {
 
               <div id="accessibility">
                 <h2 className="text-lg font-semibold mb-2">Accessibility</h2>
-                <ul className="text-muted-foreground space-y-1 text-sm ml-4">
+                <ul className="max-w-[52ch] text-muted-foreground space-y-1 text-sm ml-4">
                   <li>
                     Root is a <code className="code-text">section</code> with{" "}
                     <code className="code-text">aria-roledescription=&quot;carousel&quot;</code> labelled by the title

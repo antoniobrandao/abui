@@ -121,7 +121,7 @@ function ServiceItemContent({ service }: { service: Service }) {
         <span>{service.duration} min</span>
         <span>€{service.price.toFixed(2)}</span>
       </div>
-      {service.description && <p className="text-sm text-muted-foreground">{service.description}</p>}
+      {service.description && <p className="text-sm text-muted-foreground max-w-[52ch]">{service.description}</p>}
     </div>
   )
 }
@@ -142,6 +142,7 @@ export default function Page() {
           />
           <Content>
             <div className="w-full flex flex-col gap-8" id="examples">
+              <h2 className="sr-only">Examples</h2>
               <div className="flex flex-col gap-4" id="default-with-checkbox">
                 <div className="text-sm font-medium">Default (With Checkbox)</div>
 
@@ -204,7 +205,7 @@ export default function Example() {
                       <span>€{service.price.toFixed(2)}</span>
                     </div>
                     {service.description && (
-                      <p className="text-sm text-muted-foreground">{service.description}</p>
+                      <p className="text-sm text-muted-foreground max-w-[52ch]">{service.description}</p>
                     )}
                   </div>
                 </AccordionMultiselectOption>
@@ -293,7 +294,7 @@ export default function ControlledDemo() {
                 <div className="space-y-6">
                   <div className="space-y-2" id="accordionmultiselect-props">
                     <h3 className="font-mono text-sm font-medium">AccordionMultiselect</h3>
-                    <ul className="text-muted-foreground space-y-1 text-sm ml-4">
+                    <ul className="max-w-[52ch] text-muted-foreground space-y-1 text-sm ml-4">
                       <li>
                         <code className="code-text">value</code> - string[] - Controlled selected values
                       </li>
@@ -310,7 +311,7 @@ export default function ControlledDemo() {
 
                   <div className="space-y-2" id="accordionmultiselectoption-props">
                     <h3 className="font-mono text-sm font-medium">AccordionMultiselectOption</h3>
-                    <ul className="text-muted-foreground space-y-1 text-sm ml-4">
+                    <ul className="max-w-[52ch] text-muted-foreground space-y-1 text-sm ml-4">
                       <li>
                         <code className="code-text">value</code> - string - The unique identifier for this option (used
                         in selection)

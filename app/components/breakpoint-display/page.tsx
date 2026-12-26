@@ -45,7 +45,7 @@ export default function Page() {
                   </div>
                 </div>
                 <div className="w-full flex items-center border rounded-lg justify-center min-h-[200px] p-4 md:p-10 relative bg-muted/30">
-                  <p className="text-sm text-muted-foreground">
+                  <p className="text-sm text-muted-foreground max-w-[52ch]">
                     The breakpoint display at the top of the screen shows the current breakpoint
                   </p>
                 </div>
@@ -134,7 +134,7 @@ export default function Page() {
                 <div className="space-y-6">
                   <div className="space-y-2">
                     <h3 className="font-mono text-sm font-medium">BreakpointDisplay</h3>
-                    <ul className="text-muted-foreground space-y-1 text-sm ml-4">
+                    <ul className="max-w-[52ch] text-muted-foreground space-y-1 text-sm ml-4">
                       <li>
                         <code className="code-text">position</code> - &quot;fixed&quot; | &quot;absolute&quot; |
                         &quot;relative&quot; (default: &quot;fixed&quot;) - Positioning strategy

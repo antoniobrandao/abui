@@ -136,7 +136,7 @@ export default function Page() {
                 <div className="space-y-6">
                   <div className="space-y-2" id="timelinesteps-props">
                     <h3 className="font-mono text-sm font-medium">TimelineSteps</h3>
-                    <ul className="text-muted-foreground space-y-1 text-sm ml-4">
+                    <ul className="max-w-[52ch] text-muted-foreground space-y-1 text-sm ml-4">
                       <li>
                         <code className="code-text">orientation</code> - &quot;vertical&quot; | &quot;horizontal&quot; -
                         Layout direction (default: &quot;vertical&quot;)
@@ -150,7 +150,7 @@ export default function Page() {
 
                   <div className="space-y-2" id="timelinestepsitem-props">
                     <h3 className="font-mono text-sm font-medium">TimelineStepsItem</h3>
-                    <ul className="text-muted-foreground space-y-1 text-sm ml-4">
+                    <ul className="max-w-[52ch] text-muted-foreground space-y-1 text-sm ml-4">
                       <li>
                         <code className="code-text">orientation</code> - &quot;vertical&quot; | &quot;horizontal&quot; -
                         Layout direction for the item
@@ -164,7 +164,7 @@ export default function Page() {
 
                   <div className="space-y-2" id="timelinestepsconnector-props">
                     <h3 className="font-mono text-sm font-medium">TimelineStepsConnector</h3>
-                    <ul className="text-muted-foreground space-y-1 text-sm ml-4">
+                    <ul className="max-w-[52ch] text-muted-foreground space-y-1 text-sm ml-4">
                       <li>
                         <code className="code-text">orientation</code> - &quot;vertical&quot; | &quot;horizontal&quot; -
                         Direction of the connector line
@@ -182,7 +182,7 @@ export default function Page() {
 
                   <div className="space-y-2" id="timelinestepsicon-props">
                     <h3 className="font-mono text-sm font-medium">TimelineStepsIcon</h3>
-                    <ul className="text-muted-foreground space-y-1 text-sm ml-4">
+                    <ul className="max-w-[52ch] text-muted-foreground space-y-1 text-sm ml-4">
                       <li>
                         <code className="code-text">size</code> - &quot;sm&quot; | &quot;default&quot; | &quot;lg&quot;
                         - Icon size
@@ -196,7 +196,7 @@ export default function Page() {
 
                   <div className="space-y-2" id="other-components-props">
                     <h3 className="font-mono text-sm font-medium">Other Components</h3>
-                    <ul className="text-muted-foreground space-y-1 text-sm ml-4">
+                    <ul className="max-w-[52ch] text-muted-foreground space-y-1 text-sm ml-4">
                       <li>
                         <code className="code-text">TimelineStepsHeader</code> - Container for icon and title row
                       </li>

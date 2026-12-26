@@ -24,7 +24,7 @@ export default function Page() {
           <div className="flex flex-col gap-4">
             <div className="flex flex-col gap-2">
               <div className="text-sm font-medium">remove-text-box</div>
-              <p className="text-sm text-muted-foreground">
+              <p className="text-sm text-muted-foreground max-w-[52ch]">
                 Trims the leading and trailing half-leading above the cap height and below the alphabetic baseline, so
                 text sits flush inside its box. Uses the CSS <code className="code-text">text-box</code> property.
               </p>

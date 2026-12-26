@@ -332,7 +332,7 @@ export default function Page() {
                   <div className="space-y-6">
                     <div className="space-y-2" id="colorswatchselector-root-props">
                       <h3 className="font-mono text-sm font-medium">ColorSwatchSelector.Root</h3>
-                      <ul className="text-muted-foreground space-y-1 text-sm ml-4">
+                      <ul className="max-w-[52ch] text-muted-foreground space-y-1 text-sm ml-4">
                         <li>
                           <code className="code-text">value</code> - string - Currently selected color value
                         </li>
@@ -351,7 +351,7 @@ export default function Page() {
                     </div>
                     <div className="space-y-2" id="colorswatchselector-label-props">
                       <h3 className="font-mono text-sm font-medium">ColorSwatchSelector.Label</h3>
-                      <ul className="text-muted-foreground space-y-1 text-sm ml-4">
+                      <ul className="max-w-[52ch] text-muted-foreground space-y-1 text-sm ml-4">
                         <li>
                           <code className="code-text">value</code> - string (required) - The label text to display
                         </li>
@@ -362,7 +362,7 @@ export default function Page() {
                     </div>
                     <div className="space-y-2" id="colorswatchselector-content-props">
                       <h3 className="font-mono text-sm font-medium">ColorSwatchSelector.Content</h3>
-                      <ul className="text-muted-foreground space-y-1 text-sm ml-4">
+                      <ul className="max-w-[52ch] text-muted-foreground space-y-1 text-sm ml-4">
                         <li>
                           <code className="code-text">className</code> - string - Useful for customizing gap spacing
                         </li>
@@ -374,7 +374,7 @@ export default function Page() {
                     </div>
                     <div className="space-y-2" id="colorswatchselector-item-props">
                       <h3 className="font-mono text-sm font-medium">ColorSwatchSelector.Item</h3>
-                      <ul className="text-muted-foreground space-y-1 text-sm ml-4">
+                      <ul className="max-w-[52ch] text-muted-foreground space-y-1 text-sm ml-4">
                         <li>
                           <code className="code-text">value</code> - string (required) - The color value (hex format
                           recommended)

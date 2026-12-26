@@ -634,7 +634,7 @@ export default function Page() {
                   <div className="space-y-6">
                     <div className="space-y-2" id="labelselector-root-props">
                       <h3 className="font-mono text-sm font-medium">LabelSelector.Root</h3>
-                      <ul className="text-muted-foreground space-y-1 text-sm ml-4">
+                      <ul className="max-w-[52ch] text-muted-foreground space-y-1 text-sm ml-4">
                         <li>
                           <code className="code-text">value</code> - string - Currently selected value
                         </li>
@@ -653,7 +653,7 @@ export default function Page() {
                     </div>
                     <div className="space-y-2" id="labelselector-label-props">
                       <h3 className="font-mono text-sm font-medium">LabelSelector.Label</h3>
-                      <ul className="text-muted-foreground space-y-1 text-sm ml-4">
+                      <ul className="max-w-[52ch] text-muted-foreground space-y-1 text-sm ml-4">
                         <li>
                           <code className="code-text">value</code> - string (required) - The label text to display
                         </li>
@@ -664,7 +664,7 @@ export default function Page() {
                     </div>
                     <div className="space-y-2" id="labelselector-content-props">
                       <h3 className="font-mono text-sm font-medium">LabelSelector.Content</h3>
-                      <ul className="text-muted-foreground space-y-1 text-sm ml-4">
+                      <ul className="max-w-[52ch] text-muted-foreground space-y-1 text-sm ml-4">
                         <li>
                           <code className="code-text">className</code> - string - Useful for customizing gap spacing
                         </li>
@@ -675,7 +675,7 @@ export default function Page() {
                     </div>
                     <div className="space-y-2" id="labelselector-item-props">
                       <h3 className="font-mono text-sm font-medium">LabelSelector.Item</h3>
-                      <ul className="text-muted-foreground space-y-1 text-sm ml-4">
+                      <ul className="max-w-[52ch] text-muted-foreground space-y-1 text-sm ml-4">
                         <li>
                           <code className="code-text">value</code> - string (required) - The internal value for this
                           option

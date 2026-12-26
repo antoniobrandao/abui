@@ -191,7 +191,7 @@ export default function Page() {
                 <div className="space-y-6">
                   <div className="space-y-2" id="radiotabs-props">
                     <h3 className="font-mono text-sm font-medium">RadioTabs</h3>
-                    <ul className="text-muted-foreground space-y-1 text-sm ml-4">
+                    <ul className="max-w-[52ch] text-muted-foreground space-y-1 text-sm ml-4">
                       <li>
                         <code className="code-text">value</code> - string - Currently selected value
                       </li>
@@ -217,7 +217,7 @@ export default function Page() {
                   </div>
                   <div className="space-y-2" id="radiotabsitem-props">
                     <h3 className="font-mono text-sm font-medium">RadioTabsItem</h3>
-                    <ul className="text-muted-foreground space-y-1 text-sm ml-4">
+                    <ul className="max-w-[52ch] text-muted-foreground space-y-1 text-sm ml-4">
                       <li>
                         <code className="code-text">value</code> - string (required) - The value for this radio item
                       </li>
@@ -240,7 +240,7 @@ export default function Page() {
                   </div>
                   <div className="space-y-2" id="radiotabsitemlabel-props">
                     <h3 className="font-mono text-sm font-medium">RadioTabsItemLabel</h3>
-                    <ul className="text-muted-foreground space-y-1 text-sm ml-4">
+                    <ul className="max-w-[52ch] text-muted-foreground space-y-1 text-sm ml-4">
                       <li>
                         <code className="code-text">children</code> - React.ReactNode - The label content
                       </li>
@@ -251,7 +251,7 @@ export default function Page() {
                   </div>
                   <div className="space-y-2" id="radiotabsitemdescription-props">
                     <h3 className="font-mono text-sm font-medium">RadioTabsItemDescription</h3>
-                    <ul className="text-muted-foreground space-y-1 text-sm ml-4">
+                    <ul className="max-w-[52ch] text-muted-foreground space-y-1 text-sm ml-4">
                       <li>
                         <code className="code-text">children</code> - React.ReactNode - The description content
                       </li>

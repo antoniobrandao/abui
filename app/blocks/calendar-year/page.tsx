@@ -97,11 +97,23 @@ export default function Page() {
           </p>
         </div>
         <div className="flex gap-2 text-sm items-center bg-muted dark:bg-muted/50 px-4 py-3 rounded-full">
-          <Button variant="outline" size="icon" className="rounded-full w-8 h-8" onClick={() => setYear(year - 1)}>
-            <ChevronLeft />
+          <Button
+            variant="outline"
+            size="icon"
+            className="rounded-full w-8 h-8"
+            aria-label="Previous year"
+            onClick={() => setYear(year - 1)}
+          >
+            <ChevronLeft aria-hidden="true" />
           </Button>
-          <Button variant="outline" size="icon" className="rounded-full w-8 h-8" onClick={() => setYear(year + 1)}>
-            <ChevronRight />
+          <Button
+            variant="outline"
+            size="icon"
+            className="rounded-full w-8 h-8"
+            aria-label="Next year"
+            onClick={() => setYear(year + 1)}
+          >
+            <ChevronRight aria-hidden="true" />
           </Button>
           <p className="text-muted-foreground text-lg">
             Year: <span className="text-foreground">{year}</span>
@@ -193,7 +205,7 @@ export default function Page() {
             <div className="space-y-6">
               <div className="space-y-2">
                 <h3 className="font-mono text-sm font-medium">CalendarYear</h3>
-                <ul className="text-muted-foreground space-y-1 text-sm ml-4">
+                <ul className="max-w-[52ch] text-muted-foreground space-y-1 text-sm ml-4">
                   <li>
                     <code className="code-text">className</code> - string
                   </li>
@@ -204,7 +216,7 @@ export default function Page() {
               </div>
               <div className="space-y-2">
                 <h3 className="font-mono text-sm font-medium">CalendarYearContent</h3>
-                <ul className="text-muted-foreground space-y-1 text-sm ml-4">
+                <ul className="max-w-[52ch] text-muted-foreground space-y-1 text-sm ml-4">
                   <li>
                     <code className="code-text">scrollToCurrentMonth</code> - boolean - Automatically scroll to current
                     month (default: false)
@@ -223,7 +235,7 @@ export default function Page() {
               </div>
               <div className="space-y-2">
                 <h3 className="font-mono text-sm font-medium">CalendarYearMonth</h3>
-                <ul className="text-muted-foreground space-y-1 text-sm ml-4">
+                <ul className="max-w-[52ch] text-muted-foreground space-y-1 text-sm ml-4">
                   <li>
                     <code className="code-text">name</code> - string (required) - Month name
                   </li>
@@ -240,7 +252,7 @@ export default function Page() {
               </div>
               <div className="space-y-2">
                 <h3 className="font-mono text-sm font-medium">CalendarYearWeekdayHeader</h3>
-                <ul className="text-muted-foreground space-y-1 text-sm ml-4">
+                <ul className="max-w-[52ch] text-muted-foreground space-y-1 text-sm ml-4">
                   <li>
                     <code className="code-text">labels</code> - string[] (required) - Array of weekday labels
                   </li>
@@ -251,7 +263,7 @@ export default function Page() {
               </div>
               <div className="space-y-2">
                 <h3 className="font-mono text-sm font-medium">CalendarYearWeek</h3>
-                <ul className="text-muted-foreground space-y-1 text-sm ml-4">
+                <ul className="max-w-[52ch] text-muted-foreground space-y-1 text-sm ml-4">
                   <li>
                     <code className="code-text">className</code> - string
                   </li>
@@ -262,7 +274,7 @@ export default function Page() {
               </div>
               <div className="space-y-2">
                 <h3 className="font-mono text-sm font-medium">CalendarYearDay</h3>
-                <ul className="text-muted-foreground space-y-1 text-sm ml-4">
+                <ul className="max-w-[52ch] text-muted-foreground space-y-1 text-sm ml-4">
                   <li>
                     <code className="code-text">date</code> - string (required) - Date in YYYY-MM-DD format
                   </li>
@@ -304,7 +316,7 @@ export default function Page() {
                 Utility function to generate calendar structure for a full year. Returns an array of months with rows of
                 days.
               </p>
-              <ul className="text-muted-foreground space-y-1 text-sm ml-4">
+              <ul className="max-w-[52ch] text-muted-foreground space-y-1 text-sm ml-4">
                 <li>
                   <code className="code-text">year</code> - number (required) - Year to generate calendar for
                 </li>

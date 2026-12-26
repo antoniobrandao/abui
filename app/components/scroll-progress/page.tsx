@@ -44,6 +44,7 @@ export default function Page() {
           />
           <Content>
             <div className="w-full flex flex-col gap-8" id="examples">
+              <h2 className="sr-only">Examples</h2>
               <div className="flex flex-col gap-4" id="default-viewport">
                 <div className="flex flex-col gap-2">
                   <div className="text-sm font-medium">Default (Viewport Scroll)</div>
@@ -55,7 +56,7 @@ export default function Page() {
                 <ExamplePlusCodeTabs
                   demoJSX={
                     <div className="w-full flex items-center border rounded-lg justify-center min-h-[100px] p-4 md:p-10 relative bg-muted/30">
-                      <p className="text-sm text-muted-foreground">
+                      <p className="text-sm text-muted-foreground max-w-[52ch]">
                         Scroll this page to see the progress bar at the top
                       </p>
                     </div>
@@ -139,7 +140,13 @@ export default function Page() {
                         height={3}
                         className="sticky top-0 left-0 right-0"
                       />
-                      <div ref={targetRef} className="h-[300px] overflow-y-auto p-4">
+                      <div
+                        ref={targetRef}
+                        tabIndex={0}
+                        role="region"
+                        aria-label="Scrollable sample article"
+                        className="h-[300px] overflow-y-auto p-4 rounded-sm outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                      >
                         <article className="space-y-4 text-sm text-muted-foreground">
                           <p>
                             Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam ac rhoncus quam. Fringilla
@@ -230,7 +237,7 @@ export default function Page() {
                 <div className="space-y-6">
                   <div className="space-y-2">
                     <h3 className="font-mono text-sm font-medium">ScrollProgress</h3>
-                    <ul className="text-muted-foreground space-y-1 text-sm ml-4">
+                    <ul className="max-w-[52ch] text-muted-foreground space-y-1 text-sm ml-4">
                       <li>
                         <code className="code-text">height</code> - number (default: 2) - Height of the progress bar in
                         pixels
@@ -272,7 +279,7 @@ export default function Page() {
 
               <div id="dependencies">
                 <h2 className="text-lg font-semibold mb-4">Dependencies</h2>
-                <code className="text-orange-500">motion@12</code>
+                <code className="code-text">motion@12</code>
               </div>
             </div>
           </Content>

@@ -19,6 +19,7 @@ export default function Page() {
         registryItem={registryItem}
         source="https://github.com/antoniobrandao/abui/blob/master/registry/abui/marketing/scroll-reveal-content-a.tsx"
       />
+      <h2 className="sr-only">Demo</h2>
       <ScrollRevealContentA contentA={dummyContentA} contentB={dummyContentB} contentC={dummyContentC} />
       <Content className="h-40"></Content>
 
@@ -44,7 +45,7 @@ export default function Page() {
             <div className="space-y-6">
               <div className="space-y-2">
                 <h3 className="font-mono text-sm font-medium">ScrollRevealContentA</h3>
-                <ul className="text-muted-foreground space-y-1 text-sm ml-4">
+                <ul className="max-w-[52ch] text-muted-foreground space-y-1 text-sm ml-4">
                   <li>
                     <code className="code-text">contentA</code> - ItemContent (required) - First section content
                   </li>
@@ -67,7 +68,7 @@ export default function Page() {
               </div>
               <div className="space-y-2">
                 <h3 className="font-mono text-sm font-medium">ItemContent (Type)</h3>
-                <ul className="text-muted-foreground space-y-1 text-sm ml-4">
+                <ul className="max-w-[52ch] text-muted-foreground space-y-1 text-sm ml-4">
                   <li>
                     <code className="code-text">title</code> - string - Section title
                   </li>

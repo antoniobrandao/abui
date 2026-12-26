@@ -299,7 +299,7 @@ export default function Page() {
                   <div className="space-y-6">
                     <div className="space-y-2" id="radiorows-props">
                       <h3 className="font-mono text-sm font-medium">RadioRows</h3>
-                      <ul className="text-muted-foreground space-y-1 text-sm ml-4">
+                      <ul className="max-w-[52ch] text-muted-foreground space-y-1 text-sm ml-4">
                         <li>
                           <code className="code-text">value</code> - string - Currently selected value
                         </li>
@@ -322,7 +322,7 @@ export default function Page() {
                     </div>
                     <div className="space-y-2" id="radiorowsitem-props">
                       <h3 className="font-mono text-sm font-medium">RadioRowsItem</h3>
-                      <ul className="text-muted-foreground space-y-1 text-sm ml-4">
+                      <ul className="max-w-[52ch] text-muted-foreground space-y-1 text-sm ml-4">
                         <li>
                           <code className="code-text">value</code> - string (required) - The value for this radio item
                         </li>
@@ -344,7 +344,7 @@ export default function Page() {
                     </div>
                     <div className="space-y-2" id="radiorowsitemtitle-props">
                       <h3 className="font-mono text-sm font-medium">RadioRowsItemTitle</h3>
-                      <ul className="text-muted-foreground space-y-1 text-sm ml-4">
+                      <ul className="max-w-[52ch] text-muted-foreground space-y-1 text-sm ml-4">
                         <li>
                           <code className="code-text">children</code> - React.ReactNode - The title content
                         </li>
@@ -355,7 +355,7 @@ export default function Page() {
                     </div>
                     <div className="space-y-2" id="radiorowsitemdescription-props">
                       <h3 className="font-mono text-sm font-medium">RadioRowsItemDescription</h3>
-                      <ul className="text-muted-foreground space-y-1 text-sm ml-4">
+                      <ul className="max-w-[52ch] text-muted-foreground space-y-1 text-sm ml-4">
                         <li>
                           <code className="code-text">children</code> - React.ReactNode - The description content
                         </li>

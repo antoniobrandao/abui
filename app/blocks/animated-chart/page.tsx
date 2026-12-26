@@ -49,7 +49,7 @@ export default function Page() {
               {/* Example 1: Default */}
               <div className="flex flex-col gap-4">
                 <div className="text-sm font-medium">Default</div>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-muted-foreground max-w-[52ch]">
                   Basic animated chart with default styling. Toggle between datasets to see the animation.
                 </p>
                 <div className="flex gap-2 mb-2">
@@ -98,7 +98,7 @@ export default function Page() {
               {/* Example 2: Repositioned Top Labels */}
               <div className="flex flex-col gap-4">
                 <div className="text-sm font-medium">Repositioned Top Labels</div>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-muted-foreground max-w-[52ch]">
                   For charts where values can reach maximum, labels can be repositioned to avoid overlapping with the
                   column bars.
                 </p>
@@ -150,7 +150,7 @@ export default function Page() {
               {/* Example 3: Colored */}
               <div className="flex flex-col gap-4">
                 <div className="text-sm font-medium">Colored</div>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-muted-foreground max-w-[52ch]">
                   Customize colors per column using className props for titles, values, bars, and borders.
                 </p>
                 <div className="flex gap-2 mb-2">
@@ -189,8 +189,8 @@ export default function Page() {
       value: 12,
       appendString: "h/wk",
       className: "bg-blue-500/10",
-      titleClassName: "text-blue-500",
-      valueClassName: "text-blue-500",
+      titleClassName: "text-blue-700 dark:text-blue-400",
+      valueClassName: "text-blue-700 dark:text-blue-400",
       topBorderClassName: "border-blue-500/50",
     },
     {
@@ -198,8 +198,8 @@ export default function Page() {
       value: 8,
       appendString: "h/wk",
       className: "bg-pink-500/10",
-      titleClassName: "text-pink-500",
-      valueClassName: "text-pink-500",
+      titleClassName: "text-pink-700 dark:text-pink-400",
+      valueClassName: "text-pink-700 dark:text-pink-400",
       topBorderClassName: "border-pink-500",
     },
     // ... more columns
@@ -239,7 +239,7 @@ export default function Page() {
                 <div className="space-y-6">
                   <div className="space-y-2" id="animatedchart-props">
                     <h3 className="font-mono text-sm font-medium">AnimatedChart</h3>
-                    <ul className="text-muted-foreground space-y-1 text-sm ml-4">
+                    <ul className="max-w-[52ch] text-muted-foreground space-y-1 text-sm ml-4">
                       <li>
                         <code className="code-text">columns</code> - ColumnData[] (required) - Array of column data
                       </li>
@@ -266,7 +266,7 @@ export default function Page() {
                   </div>
                   <div className="space-y-2" id="columndata-props">
                     <h3 className="font-mono text-sm font-medium">ColumnData</h3>
-                    <ul className="text-muted-foreground space-y-1 text-sm ml-4">
+                    <ul className="max-w-[52ch] text-muted-foreground space-y-1 text-sm ml-4">
                       <li>
                         <code className="code-text">title</code> - string (required) - Column title displayed at the top
                       </li>

@@ -108,6 +108,7 @@ export default function Page() {
             max={100}
             step={1}
             defaultValue={[percentageInView]}
+            aria-label="Zoom level"
             onValueChange={(value: number[]) => setPercentageInView(value[0])}
           />
         </div>
@@ -162,10 +163,10 @@ export default function Page() {
                     <TimelineSlot
                       slot={slot}
                       className={cn(
-                        "gap-0 flex flex-col items-start justify-center px-2 bg-background dark:bg-zinc-900",
+                        "gap-0 flex flex-col items-start justify-center px-2 border bg-background dark:bg-zinc-900",
+                        getSlotBorderColorClass(slot.type),
                       )}
                     >
-                      <div className={cn(getSlotBgColorClass(slot.type), "w-1 h-full absolute top-0 left-0")} />
                       <div className="p-1 h-full flex flex-col justify-between">
                         <TimelineSlotLabel className={cn(getSlotTextColorClass(slot.type))}>
                           {slot.title}
@@ -191,7 +192,7 @@ export default function Page() {
         </TimelineProvider>
       </Content>
       <Content>
-        <Tabs defaultValue="account" className="w-full">
+        <Tabs defaultValue="example" className="w-full">
           <TabsList>
             <TabsTrigger value="example">Example implementation</TabsTrigger>
             <TabsTrigger value="code">Source code</TabsTrigger>
@@ -250,7 +251,7 @@ export default function Page() {
             <div className="space-y-6">
               <div className="space-y-2">
                 <h3 className="font-mono text-sm font-medium">TimelineProvider</h3>
-                <ul className="text-muted-foreground space-y-1 text-sm ml-4">
+                <ul className="max-w-[52ch] text-muted-foreground space-y-1 text-sm ml-4">
                   <li>
                     <code className="code-text">config</code> - TimelineConfig (required) - Timeline configuration
                     object
@@ -280,7 +281,7 @@ export default function Page() {
               </div>
               <div className="space-y-2">
                 <h3 className="font-mono text-sm font-medium">Timeline</h3>
-                <ul className="text-muted-foreground space-y-1 text-sm ml-4">
+                <ul className="max-w-[52ch] text-muted-foreground space-y-1 text-sm ml-4">
                   <li>
                     <code className="code-text">slots</code> - TimelineSlotData[] (required) - Array of slot data
                   </li>
@@ -297,7 +298,7 @@ export default function Page() {
               </div>
               <div className="space-y-2">
                 <h3 className="font-mono text-sm font-medium">TimelineGrid</h3>
-                <ul className="text-muted-foreground space-y-1 text-sm ml-4">
+                <ul className="max-w-[52ch] text-muted-foreground space-y-1 text-sm ml-4">
                   <li>
                     <code className="code-text">className</code> - string
                   </li>
@@ -309,7 +310,7 @@ export default function Page() {
               </div>
               <div className="space-y-2">
                 <h3 className="font-mono text-sm font-medium">TimelineHeader</h3>
-                <ul className="text-muted-foreground space-y-1 text-sm ml-4">
+                <ul className="max-w-[52ch] text-muted-foreground space-y-1 text-sm ml-4">
                   <li>
                     <code className="code-text">columnLabel</code> - React.ReactNode - Label for the left column
                     (default: &quot;Row&quot;)
@@ -321,7 +322,7 @@ export default function Page() {
               </div>
               <div className="space-y-2">
                 <h3 className="font-mono text-sm font-medium">TimelineRow</h3>
-                <ul className="text-muted-foreground space-y-1 text-sm ml-4">
+                <ul className="max-w-[52ch] text-muted-foreground space-y-1 text-sm ml-4">
                   <li>
                     <code className="code-text">row</code> - TimelineRowData (required) - Row data object
                   </li>
@@ -344,7 +345,7 @@ export default function Page() {
               </div>
               <div className="space-y-2">
                 <h3 className="font-mono text-sm font-medium">TimelineSlot</h3>
-                <ul className="text-muted-foreground space-y-1 text-sm ml-4">
+                <ul className="max-w-[52ch] text-muted-foreground space-y-1 text-sm ml-4">
                   <li>
                     <code className="code-text">slot</code> - TimelineSlotData (required) - Slot data object
                   </li>
@@ -359,7 +360,7 @@ export default function Page() {
               </div>
               <div className="space-y-2">
                 <h3 className="font-mono text-sm font-medium">TimelineSlotLabel</h3>
-                <ul className="text-muted-foreground space-y-1 text-sm ml-4">
+                <ul className="max-w-[52ch] text-muted-foreground space-y-1 text-sm ml-4">
                   <li>
                     <code className="code-text">className</code> - string
                   </li>
@@ -370,7 +371,7 @@ export default function Page() {
               </div>
               <div className="space-y-2">
                 <h3 className="font-mono text-sm font-medium">TimelineSlotContent</h3>
-                <ul className="text-muted-foreground space-y-1 text-sm ml-4">
+                <ul className="max-w-[52ch] text-muted-foreground space-y-1 text-sm ml-4">
                   <li>
                     <code className="code-text">className</code> - string
                   </li>
@@ -381,7 +382,7 @@ export default function Page() {
               </div>
               <div className="space-y-2">
                 <h3 className="font-mono text-sm font-medium">TimelineCurrentTime</h3>
-                <ul className="text-muted-foreground space-y-1 text-sm ml-4">
+                <ul className="max-w-[52ch] text-muted-foreground space-y-1 text-sm ml-4">
                   <li>
                     <code className="code-text">nowLabel</code> - string - Label for current time indicator (default:
                     &quot;Now&quot;)
@@ -399,7 +400,7 @@ export default function Page() {
             <div className="space-y-4">
               <div className="space-y-2">
                 <h3 className="font-mono text-sm font-medium">TimelineConfig</h3>
-                <ul className="text-muted-foreground space-y-1 text-sm ml-4">
+                <ul className="max-w-[52ch] text-muted-foreground space-y-1 text-sm ml-4">
                   <li>
                     <code className="code-text">startHour</code> - number - Start hour (e.g., 9 for 9:00 AM)
                   </li>
@@ -418,7 +419,7 @@ export default function Page() {
               </div>
               <div className="space-y-2">
                 <h3 className="font-mono text-sm font-medium">TimelineSlotData</h3>
-                <ul className="text-muted-foreground space-y-1 text-sm ml-4">
+                <ul className="max-w-[52ch] text-muted-foreground space-y-1 text-sm ml-4">
                   <li>
                     <code className="code-text">id</code> - string - Unique slot identifier
                   </li>
@@ -437,7 +438,7 @@ export default function Page() {
               </div>
               <div className="space-y-2">
                 <h3 className="font-mono text-sm font-medium">TimelineRowData</h3>
-                <ul className="text-muted-foreground space-y-1 text-sm ml-4">
+                <ul className="max-w-[52ch] text-muted-foreground space-y-1 text-sm ml-4">
                   <li>
                     <code className="code-text">id</code> - string - Unique row identifier
                   </li>
@@ -480,21 +481,21 @@ function timeToMinutes(time: string): number {
 }
 
 // Styling helper
-function getSlotBgColorClass(type: string): string {
+function getSlotBorderColorClass(type: string): string {
   const colors = {
-    meeting: "bg-blue-500",
-    workshop: "bg-emerald-500",
-    break: "bg-purple-500",
-    review: "bg-amber-500",
+    meeting: "border-blue-500/50",
+    workshop: "border-emerald-500/50",
+    break: "border-purple-500/50",
+    review: "border-amber-500/50",
   }
-  return colors[type as keyof typeof colors] || "bg-foreground"
+  return colors[type as keyof typeof colors] || "border-border"
 }
 function getSlotTextColorClass(type: string): string {
   const colors = {
-    meeting: "text-blue-500",
-    workshop: "text-emerald-500",
-    break: "text-purple-500",
-    review: "text-amber-500",
+    meeting: "text-blue-700 dark:text-blue-300",
+    workshop: "text-emerald-700 dark:text-emerald-300",
+    break: "text-purple-700 dark:text-purple-300",
+    review: "text-amber-700 dark:text-amber-300",
   }
-  return colors[type as keyof typeof colors] || "text-gray-500"
+  return colors[type as keyof typeof colors] || "text-muted-foreground"
 }

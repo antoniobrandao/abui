@@ -141,7 +141,7 @@ export default function Page() {
                 <div className="text-sm font-medium">Within text</div>
                 <ExamplePlusCodeTabs
                   demoJSX={
-                    <div className="flex items-center justify-center gap-8 p-8 bg-muted-foreground/3 text-muted-foreground/80 border">
+                    <div className="flex items-center justify-center gap-8 p-8 bg-muted-foreground/3 text-muted-foreground border">
                       <p className="text-xl">
                         I am{" "}
                         <TextGradient className="text-xl" highlightColor="white" baseColor="var(--primary)">
@@ -184,7 +184,7 @@ export default function Page() {
                 <div className="space-y-6">
                   <div className="space-y-2">
                     <h3 className="font-mono text-sm font-medium">TextGradient</h3>
-                    <ul className="text-muted-foreground space-y-1 text-sm ml-4">
+                    <ul className="max-w-[52ch] text-muted-foreground space-y-1 text-sm ml-4">
                       <li>
                         <code className="code-text">children</code> - React.ReactNode - The text content to display with
                         the gradient effect

@@ -157,7 +157,7 @@ export default function Page() {
             <div className="space-y-6">
               <div className="space-y-2">
                 <h3 className="font-mono text-sm font-medium">Availability</h3>
-                <ul className="text-muted-foreground space-y-1 text-sm ml-4">
+                <ul className="max-w-[52ch] text-muted-foreground space-y-1 text-sm ml-4">
                   <li>
                     <code className="code-text">value</code> - TimeSpan[] - Array of time slot objects
                   </li>
