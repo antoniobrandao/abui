@@ -1,27 +1,5 @@
-<svg width="600" height="600" viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <style>
-    /* Dark mode (default) - black background, white logo */
-    .bg-outer { fill: white; }
-    .bg-inner { fill: black; }
-    .logo { fill: white; }
-    
-    /* Light mode - white background, black logo */
-    @media (prefers-color-scheme: light) {
-      .bg-outer { fill: black; }
-      .bg-inner { fill: white; }
-      .logo { fill: black; }
-    }
-  </style>
-  <g clip-path="url(#clip0_212_20)">
-    <circle cx="300" cy="300" r="300" class="bg-outer"/>
-    <path d="M299.571 26.8086C450.214 26.8086 572.335 148.929 572.335 299.571C572.335 450.214 450.214 572.335 299.571 572.335C148.928 572.335 26.8085 450.214 26.8085 299.571C26.8086 148.929 148.929 26.8087 299.571 26.8086Z" class="bg-inner"/>
-    <path d="M319.763 217.88L293.599 176.298H247.723L390.931 421.405L508.149 217.88H319.763ZM339.997 259.989H442.737L391.106 346.487L339.997 259.989Z" class="logo"/>
-    <path d="M281.336 379.823L307.611 421.405H353.681L209.692 176.298L91.9786 379.823H281.336ZM261.016 337.89H157.842L209.692 251.392L261.016 337.89Z" class="logo"/>
-  </g>
-  <defs>
-    <clipPath id="clip0_212_20">
-      <rect width="600" height="600" fill="white"/>
-    </clipPath>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <path fill="#0A0A0A" d="M96 0L416 0C469.02 0 512 42.98 512 96L512 416C512 469.02 469.02 512 416 512L96 512C42.98 512 0 469.02 0 416L0 96C0 42.98 42.98 0 96 0Z"/>
+  <path fill="#FFFFFF" d="M173.88 187.3L188.66 210.64L294.93 210.64L228.85 324.7L147.97 187.3ZM127.53 187.3L208.4 324.7L182.49 324.7L167.71 301.36L61.44 301.36ZM127.53 229.3L98.42 277.8L156.31 277.8ZM257.96 234.2L200.07 234.2L228.85 282.7Z"/>
+  <path fill="#EC4899" d="M315.38 210.64L341.28 210.64L302.37 277.8L339.4 277.8L378.31 210.64L404.22 210.64L351.65 301.36L262.81 301.36ZM424.66 210.64L450.56 210.64L397.99 301.36L372.09 301.36Z"/>
 </svg>
-

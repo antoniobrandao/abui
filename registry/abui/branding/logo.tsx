@@ -1,19 +1,24 @@
 import { cn } from "@/lib/utils"
 
+/** abui: the geometric letters A B U I. AB follows the text colour; UI is pink-500 (#EC4899). */
 export function Logo({ className }: React.ComponentProps<"svg">) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      width="24"
-      height="24"
+      viewBox="20.3 172.77 471.4 166.46"
       fill="none"
-      viewBox="0 0 36 36"
-      className={cn("text-foreground h-6", className)}
+      role="img"
+      aria-label="abui"
+      className={cn("text-foreground h-6 w-auto", className)}
     >
       <path
         fill="currentColor"
-        d="M18 0c9.941 0 18 8.059 18 18s-8.059 18-18 18S0 27.941 0 18 8.059 0 18 0M4 23.281h12.34L18.059 26h3.007l-9.39-16zM14.049 10l9.391 16 7.674-13.281h-12.34L17.056 10zm12.771 5.462-3.38 5.646-3.341-5.646zm-11.803 5.076H8.294l3.38-5.646z"
-      ></path>
+        d="M156.52 172.77L174.42 201.05L303.17 201.05L223.1 339.23L125.13 172.77ZM100.37 172.77L198.34 339.23L166.95 339.23L149.05 310.95L20.3 310.95ZM100.37 223.66L65.1 282.41L135.23 282.41ZM258.37 229.59L188.24 229.59L223.1 288.34Z"
+      />
+      <path
+        fill="#EC4899"
+        d="M327.93 201.05L359.31 201.05L312.17 282.41L357.03 282.41L404.17 201.05L435.55 201.05L371.87 310.95L264.25 310.95ZM460.32 201.05L491.7 201.05L428.01 310.95L396.63 310.95Z"
+      />
     </svg>
   )
 }
