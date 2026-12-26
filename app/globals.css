@@ -11,18 +11,20 @@
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.656 0.212 354.308); /* pink-500 #EC4899 */
-  --primary-foreground: oklch(0.985 0 0);
+  /* Accent: Tailwind v3 pink-600 #DB2777 in light mode (4.60:1 on white, white text on it 4.60:1).
+     The logo keeps pink-500 #EC4899 in both modes. */
+  --primary: oklch(0.592 0.218 0.584); /* pink-600 #DB2777 */
+  --primary-foreground: oklch(1 0 0); /* pure white: 4.60:1 on pink-600 (#fafafa would be 4.40:1) */
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
   --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
+  --muted-foreground: oklch(0.52 0 0); /* #696969: 5.04:1 on --muted #f5f5f5 */
   --accent: oklch(0.97 0 0);
   --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
+  --destructive: oklch(0.577 0.245 27.325); /* 4.5:1+ on white for destructive text */
   --border: oklch(0.922 0 0);
   --input: oklch(0.922 0 0);
-  --ring: oklch(0.656 0.212 354.308);
+  --ring: oklch(0.592 0.218 0.584); /* pink-600 #DB2777 */
   --sidebar: hsl(0 0% 98%);
   --sidebar-foreground: hsl(240 5.3% 26.1%);
   --sidebar-primary: hsl(240 5.9% 10%);
@@ -30,7 +32,7 @@
   --sidebar-accent: hsl(240 4.8% 95.9%);
   --sidebar-accent-foreground: hsl(240 5.9% 10%);
   --sidebar-border: hsl(220 13% 91%);
-  --sidebar-ring: oklch(0.656 0.212 354.308);
+  --sidebar-ring: oklch(0.592 0.218 0.584); /* pink-600 #DB2777 */
 }
 
 .dark {
@@ -40,8 +42,10 @@
   --card-foreground: oklch(0.985 0 0);
   --popover: oklch(0.205 0 0);
   --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.656 0.212 354.308); /* pink-500 #EC4899 */
-  --primary-foreground: oklch(0.985 0 0);
+  /* Accent: Tailwind v3 pink-400 #F472B6 in dark mode (7.48:1 on #0A0A0A, 5.79:1 on #252525).
+     White on pink-400 is only 2.65:1, so text on pink surfaces is near-black. */
+  --primary: oklch(0.725 0.175 349.761); /* pink-400 #F472B6 */
+  --primary-foreground: oklch(0.145 0 0);
   --secondary: oklch(0.269 0 0);
   --secondary-foreground: oklch(0.985 0 0);
   --muted: oklch(0.269 0 0);
@@ -54,12 +58,12 @@
   --ring: oklch(0.556 0 0);
   --sidebar: hsl(240 5.9% 10%);
   --sidebar-foreground: hsl(240 4.8% 95.9%);
-  --sidebar-primary: oklch(0.656 0.212 354.308);
-  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --sidebar-primary: oklch(0.725 0.175 349.761); /* pink-400 #F472B6 */
+  --sidebar-primary-foreground: oklch(0.145 0 0);
   --sidebar-accent: hsl(240 3.7% 15.9%);
   --sidebar-accent-foreground: hsl(240 4.8% 95.9%);
   --sidebar-border: hsl(240 3.7% 15.9%);
-  --sidebar-ring: oklch(0.656 0.212 354.308);
+  --sidebar-ring: oklch(0.725 0.175 349.761); /* pink-400 #F472B6 */
 }
 
 @theme inline {
@@ -101,6 +105,23 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+  p,
+  li,
+  dd,
+  figcaption {
+    text-wrap: pretty;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    text-wrap: balance;
+  }
+  ::selection {
+    background-color: color-mix(in oklab, var(--primary) 25%, transparent);
   }
 }
 
@@ -157,6 +178,8 @@
   text-box: trim-both cap alphabetic;
 }
 
+/* Inline code: the accent deepened toward the text colour so small text clears 4.5:1 on its tint in both modes. */
 @utility code-text {
-  @apply bg-primary/20 text-primary rounded px-1.5 py-0.5;
+  @apply bg-primary/15 rounded px-1.5 py-0.5;
+  color: color-mix(in oklab, var(--primary) 75%, var(--foreground));
 }
