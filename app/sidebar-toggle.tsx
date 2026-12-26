@@ -6,11 +6,12 @@ const SidebarToggle = ({ open, setOpen }: { open: boolean; setOpen: (open: boole
     <Button
       variant="secondary"
       size="icon"
-      className="size-8 lg:hidden"
+      className="size-9 lg:hidden"
       onClick={() => setOpen(!open)}
-      aria-label="Toggle sidebar"
+      aria-label="Open navigation"
+      aria-expanded={open}
     >
-      <SidebarIcon />
+      <SidebarIcon aria-hidden="true" />
     </Button>
   )
 }

@@ -14,19 +14,19 @@ export function RegistryItemHeader({ registryItem, source }: RegistryItemHeaderP
   return (
     <div className="flex flex-col gap-4 items-start w-full p-6 border-b">
       <div className="flex flex-col items-start gap-2">
-        <h1 className="text-sm line-clamp-1 font-medium">{registryItem.title}</h1>
-        <p className="text-sm text-muted-foreground line-clamp-1 hidden lg:flex">{registryItem.description}</p>
+        <h1 className="text-2xl font-semibold tracking-tight">{registryItem.title}</h1>
+        <p className="text-sm text-muted-foreground max-w-[52ch] hidden lg:block">{registryItem.description}</p>
       </div>
-      <div className="flex gap-2">
+      <div className="flex flex-wrap gap-2">
         <OpenInV0 name={registryItem.name} className="w-fit" />
         <AddCommand registryItem={registryItem} />
         {source && (
-          <Link href={source} target="_blank" rel="noopener noreferrer">
-            <Button variant="outline" size="sm">
-              <Github className="w-3 h-3" />
+          <Button variant="outline" size="sm" asChild>
+            <Link href={source} target="_blank" rel="noopener noreferrer">
+              <Github className="w-3 h-3" aria-hidden="true" />
               Source
-            </Button>
-          </Link>
+            </Link>
+          </Button>
         )}
       </div>
     </div>

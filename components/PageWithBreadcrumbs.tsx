@@ -4,12 +4,9 @@ interface PageWithBreadcrumbsProps {
   className?: string
 }
 
+/** Page wrapper inside the shell's <main>; the document scrolls, like every other route. */
 const PageWithBreadcrumbs = ({ children, className }: PageWithBreadcrumbsProps) => {
-  return (
-    <main className={cn("overflow-hidden border h-screen overflow-y-auto bg-background w-full", className)}>
-      <div className="w-full">{children}</div>
-    </main>
-  )
+  return <div className={cn("w-full bg-background", className)}>{children}</div>
 }
 
 export default PageWithBreadcrumbs

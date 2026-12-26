@@ -15,16 +15,17 @@ export function AddCommand({ registryItem }: { registryItem: z.infer<typeof regi
     <Button
       variant="outline"
       size="sm"
-      className="rounded-sm !pl-2"
+      className="rounded-sm !pl-2 max-w-full min-w-0"
+      aria-label={`Copy install command for ${getRegistryItemUrl(registryItem.name)}`}
       onClick={() => {
         copyToClipboard(`npx shadcn@latest add ${getRegistryItemUrl(registryItem.name)}`)
         toast.success(`npx command copied to clipboard`)
       }}
     >
       {isCopied ? (
-        <CheckIcon />
+        <CheckIcon aria-hidden="true" />
       ) : (
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" aria-hidden="true">
           <rect width="256" height="256" fill="none"></rect>
           <line
             x1="208"
@@ -50,7 +51,7 @@ export function AddCommand({ registryItem }: { registryItem: z.infer<typeof regi
           ></line>
         </svg>
       )}
-      {getRegistryItemUrl(registryItem.name)}
+      <span className="truncate">{getRegistryItemUrl(registryItem.name)}</span>
       {/* {`@abui/${registryItem.name}`} */}
     </Button>
   )

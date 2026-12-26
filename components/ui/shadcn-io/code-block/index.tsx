@@ -219,10 +219,16 @@ const wordHighlightClassNames = cn("[&_.highlighted-word]:bg-blue-50", "dark:[&_
 const codeBlockClassName = cn(
   "mt-0 bg-background text-sm",
   "[&_pre]:py-4",
+  // the <pre> is the scroll container: Shiki renders it with tabindex="0", so keyboard users can scroll it
+  "[&_pre]:overflow-x-auto",
+  "[&_pre]:outline-none",
+  "[&_pre:focus-visible]:ring-[3px]",
+  "[&_pre:focus-visible]:ring-inset",
+  "[&_pre:focus-visible]:ring-ring/50",
   "[&_.shiki]:!bg-[var(--shiki-bg)]",
-  "[&_code]:w-full",
+  "[&_code]:min-w-full",
+  "[&_code]:w-max",
   "[&_code]:grid",
-  "[&_code]:overflow-x-auto",
   "[&_code]:bg-transparent",
   "[&_.line]:px-4",
   "[&_.line]:w-full",
@@ -334,7 +340,11 @@ export const CodeBlockSelect = (props: CodeBlockSelectProps) => {
 export type CodeBlockSelectTriggerProps = ComponentProps<typeof SelectTrigger>
 
 export const CodeBlockSelectTrigger = ({ className, ...props }: CodeBlockSelectTriggerProps) => (
-  <SelectTrigger className={cn("w-fit border-none text-muted-foreground text-xs shadow-none", className)} {...props} />
+  <SelectTrigger
+    aria-label="Code language"
+    className={cn("w-fit border-none text-muted-foreground text-xs shadow-none", className)}
+    {...props}
+  />
 )
 
 export type CodeBlockSelectValueProps = ComponentProps<typeof SelectValue>
@@ -399,8 +409,15 @@ export const CodeBlockCopyButton = ({
   const Icon = isCopied ? CheckIcon : CopyIcon
 
   return (
-    <Button className={cn("shrink-0", className)} onClick={copyToClipboard} size="icon" variant="ghost" {...props}>
-      {children ?? <Icon className="text-muted-foreground" size={14} />}
+    <Button
+      className={cn("shrink-0", className)}
+      onClick={copyToClipboard}
+      size="icon"
+      variant="ghost"
+      aria-label={isCopied ? "Copied" : "Copy code"}
+      {...props}
+    >
+      {children ?? <Icon className="text-muted-foreground" size={14} aria-hidden="true" />}
     </Button>
   )
 }
@@ -409,7 +426,7 @@ type CodeBlockFallbackProps = HTMLAttributes<HTMLDivElement>
 
 const CodeBlockFallback = ({ children, ...props }: CodeBlockFallbackProps) => (
   <div {...props}>
-    <pre className="w-full">
+    <pre className="w-full" tabIndex={0}>
       <code>
         {children
           ?.toString()
@@ -475,12 +492,16 @@ export type CodeBlockContentProps = HTMLAttributes<HTMLDivElement> & {
   children: string
 }
 
+// Module-level so the highlighting effect doesn't re-run on every render.
+// The "-default" GitHub themes keep comments and constants above 4.5:1 in both modes.
+const defaultCodeThemes = {
+  light: "github-light-default",
+  dark: "github-dark-default",
+}
+
 export const CodeBlockContent = ({
   children,
-  themes = {
-    light: "github-light",
-    dark: "github-dark",
-  },
+  themes = defaultCodeThemes,
   language = "typescript",
   syntaxHighlighting = true,
   ...props
@@ -515,7 +536,7 @@ export const CodeBlockContent = ({
     }
 
     loadHighlightedCode()
-  }, [children, language, themes, syntaxHighlighting])
+  }, [children, language, themes.light, themes.dark, syntaxHighlighting])
 
   if (!syntaxHighlighting || isLoading) {
     return <CodeBlockFallback {...props}>{children}</CodeBlockFallback>

@@ -25,7 +25,7 @@ const ExamplePlusCodeTabs = ({ demoJSX, code }: ExamplePlusCodeTabsProps) => {
       {demoJSX ? <TabsContent value={TabsEnum.DEMO}>{demoJSX}</TabsContent> : null}
       <TabsContent value={TabsEnum.CODE}>
         <CodeBlock
-          className="max-h-[300px] overflow-y-auto"
+          className="[&_pre]:max-h-[300px] [&_pre]:overflow-y-auto"
           code={[
             {
               language: code.language,

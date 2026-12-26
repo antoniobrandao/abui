@@ -8,25 +8,41 @@ import Link from "next/link"
 export function getSidebarContent(pathname: string) {
   const navItems = getNavItemsFromRegistry()
   return (
-    <div className="p-4 flex flex-col gap-6 border-r sticky top-0 h-screen items-start justify-start">
-      <div className="flex items-center text-left text-sm leading-tight mb-4">
+    <div className="p-4 flex flex-col gap-6 border-r sticky top-0 h-dvh overflow-y-auto items-start justify-start">
+      <Link
+        href="/"
+        aria-label="abui home"
+        className="flex items-center text-left text-sm leading-tight mb-4 rounded-sm"
+      >
         <Logo />
-      </div>
-      <NavBase items={navItems.main} pathname={pathname} />
-      <NavBase items={navItems.blocks} label="Blocks" pathname={pathname} />
-      <NavBase items={navItems.components} label="Components" pathname={pathname} />
-      <NavBase items={navItems.utils} label="Utils" pathname={pathname} />
+      </Link>
+      <nav aria-label="Registry" className="flex flex-col gap-6">
+        <NavBase items={navItems.main} pathname={pathname} />
+        <NavBase items={navItems.blocks} label="Blocks" pathname={pathname} />
+        <NavBase items={navItems.components} label="Components" pathname={pathname} />
+        <NavBase items={navItems.utils} label="Utils" pathname={pathname} />
+      </nav>
       <div className="flex items-center gap-2">
-        <Link href="https://github.com/antoniobrandao/abui" target="_blank" rel="noopener noreferrer">
-          <Button variant="outline" size="icon">
+        <Button variant="outline" size="icon" asChild>
+          <Link
+            href="https://github.com/antoniobrandao/abui"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="abui on GitHub"
+          >
             <Github />
-          </Button>
-        </Link>
-        <Link href="https://x.com/antonio_brandao" target="_blank" rel="noopener noreferrer">
-          <Button variant="outline" size="icon">
+          </Link>
+        </Button>
+        <Button variant="outline" size="icon" asChild>
+          <Link
+            href="https://x.com/antonio_brandao"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Antonio Brandao on X"
+          >
             <Bird />
-          </Button>
-        </Link>
+          </Link>
+        </Button>
       </div>
     </div>
   )
