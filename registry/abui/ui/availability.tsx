@@ -10,6 +10,7 @@ import {
   useSensor,
   useSensors,
   PointerSensor,
+  KeyboardSensor,
   useDraggable,
   useDroppable,
   DragStartEvent,
@@ -417,6 +418,8 @@ export function Availability({
         distance: 8,
       },
     }),
+    // Space/Enter picks a span up, arrow keys move it, Space/Enter drops, Escape cancels.
+    useSensor(KeyboardSensor),
   )
 
   const handleDragStart = (event: DragStartEvent) => {
@@ -969,6 +972,7 @@ function DraggableTimeSpan({
         )}
         {...listeners}
         {...attributes}
+        aria-label={`Move time span ${formatDisplayTime(span.start_time, useAmPm)} to ${formatDisplayTime(span.end_time, useAmPm)}`}
       />
 
       <TimeSpanCard
@@ -1048,15 +1052,16 @@ function TimeSpanCard({
       <div className="flex flex-col gap-0.5 text-inherit">
         <p className="font-semibold leading-none">{formatDisplayTime(span.start_time, useAmPm)}</p>
         <div className="flex items-center gap-0.5">
-          <Clock className="h-2 w-2" />{" "}
-          <p className="text-[10px] opacity-80">{calculatedDuration.toFixed(1).replace(".0", "")}h</p>
+          <Clock className="h-2 w-2" aria-hidden="true" />{" "}
+          <p className="text-[11px] opacity-80">{calculatedDuration.toFixed(1).replace(".0", "")}h</p>
         </div>
       </div>
       {onDelete && (
         <Button
           variant="ghost"
           size="icon"
-          className="h-5 w-5 hover:bg-foreground/5 dark:hover:bg-foreground/10 -mt-1 -mr-1 absolute top-0 right-0 z-20 pointer-events-auto"
+          aria-label={`Remove time span ${formatDisplayTime(span.start_time, useAmPm)} to ${formatDisplayTime(span.end_time, useAmPm)}`}
+          className="size-6 hover:bg-foreground/5 dark:hover:bg-foreground/10 -mt-1.5 -mr-1.5 absolute top-0 right-0 z-20 pointer-events-auto"
           onPointerDown={e => {
             e.stopPropagation() // Prevent drag/resize from card
           }}
@@ -1065,7 +1070,7 @@ function TimeSpanCard({
             onDelete()
           }}
         >
-          <X className="h-3 w-3" />
+          <X className="h-3 w-3" aria-hidden="true" />
         </Button>
       )}
       <div className="flex flex-col gap-1 mt-auto text-inherit">

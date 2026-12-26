@@ -11,7 +11,7 @@ function LabelSelectorRoot({ className, ...props }: React.ComponentProps<typeof 
     <RadioGroupPrimitive.Root
       data-slot="label-selector-root"
       className={cn(
-        "flex items-center justify-between gap-4 py-3 bg-muted dark:bg-muted/60 p-3 pl-5 rounded-full",
+        "flex flex-wrap items-center justify-between gap-4 py-3 bg-muted dark:bg-muted/60 p-3 pl-5 rounded-[2rem]",
         className,
       )}
       {...props}
@@ -32,7 +32,9 @@ function LabelSelectorLabel({ className, value, ...props }: LabelSelectorLabelPr
 }
 
 function LabelSelectorContent({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
-  return <div data-slot="label-selector-content" className={cn("flex items-center gap-2", className)} {...props} />
+  return (
+    <div data-slot="label-selector-content" className={cn("flex flex-wrap items-center gap-2", className)} {...props} />
+  )
 }
 
 const labelSelectorItemVariants = cva(

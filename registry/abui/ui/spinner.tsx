@@ -3,7 +3,8 @@ import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@/lib/utils"
 
-const spinnerVariants = cva("animate-spin", {
+// Under prefers-reduced-motion the arc stops rotating and pulses its opacity instead, so loading is still signalled.
+const spinnerVariants = cva("animate-spin motion-reduce:animate-pulse", {
   variants: {
     size: {
       sm: "size-4",
@@ -43,6 +44,8 @@ const Spinner = React.forwardRef<SVGSVGElement, SpinnerProps>(
     return (
       <svg
         ref={ref}
+        role="status"
+        aria-label="Loading"
         className={cn(spinnerVariants({ size, speed }), "text-foreground", className)}
         viewBox="0 0 42 42"
         {...props}

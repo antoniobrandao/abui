@@ -28,7 +28,7 @@ function RadioTabs({ className, stackAtBreakpoint, containerClassName, ...props 
   const containerStyles = cn(
     "flex gap-x-[2px] rounded-[6px] p-[2px]",
     !hasDescriptions && "h-[38px]",
-    "bg-white dark:bg-zinc-900",
+    "bg-background dark:bg-input/30",
     "border",
     stackAtBreakpoint && getClassNamesForBreakpoint(stackAtBreakpoint),
     containerClassName,
@@ -75,7 +75,7 @@ const radioTabsItemVariants = cva(
         ],
         highlight: [
           "data-[state=checked]:bg-primary dark:data-[state=checked]:bg-primary",
-          "data-[state=checked]:!text-white/100",
+          "data-[state=checked]:!text-primary-foreground",
           // "data-[state=checked]:border data-[state=checked]:border-primary",
           "border-none",
           "hover:bg-muted/50",
@@ -108,12 +108,13 @@ function RadioTabsItem({ className, variant = "default", children, ...props }: R
   return (
     <RadioGroupPrimitive.Item
       data-slot="radio-tabs-item"
+      data-variant={variant}
       className={cn(
         radioTabsItemVariants({ variant }),
         hasStructuredChildren
           ? "flex flex-col justify-center items-center text-center"
           : "flex justify-center items-center",
-        hasStructuredChildren && "px-10",
+        hasStructuredChildren && "px-3 sm:px-10",
         className,
       )}
       {...props}
@@ -128,7 +129,8 @@ function RadioTabsItem({ className, variant = "default", children, ...props }: R
             // "text-muted-foreground",
             variant === "default" && "group-data-[state=checked]:text-background",
             variant === "outline" && "group-data-[state=checked]:text-foreground",
-            variant === "primary" && "group-data-[state=checked]:text-primary",
+            // primary keeps the accent on its border; text on the foreground fill uses the background colour for contrast
+            variant === "primary" && "group-data-[state=checked]:text-background",
             variant === "secondary" && "group-data-[state=checked]:text-foreground",
           )}
         >
@@ -152,6 +154,10 @@ function RadioTabsItemLabel({ className, children, ...props }: RadioTabsItemLabe
         "overflow-hidden whitespace-nowrap text-ellipsis",
         "w-full",
         "text-muted-foreground",
+        "group-data-[state=checked]:text-foreground",
+        "group-data-[variant=default]:group-data-[state=checked]:text-background",
+        "group-data-[variant=primary]:group-data-[state=checked]:text-background",
+        "group-data-[variant=highlight]:group-data-[state=checked]:text-primary-foreground",
         "transition-colors duration-300",
         className,
       )}
@@ -172,8 +178,10 @@ function RadioTabsItemDescription({ className, children, ...props }: RadioTabsIt
       data-slot="radio-tabs-item-description"
       className={cn(
         "text-sm",
-        "text-muted-foreground opacity-50",
-        "group-data-[state=checked]:opacity-100",
+        "text-muted-foreground",
+        "group-data-[variant=default]:group-data-[state=checked]:text-background/80",
+        "group-data-[variant=primary]:group-data-[state=checked]:text-background/80",
+        "group-data-[variant=highlight]:group-data-[state=checked]:text-primary-foreground/80",
         "transition-colors duration-300",
         className,
       )}

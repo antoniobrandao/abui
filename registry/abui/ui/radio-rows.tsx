@@ -74,6 +74,7 @@ function RadioRowsItem({ className, variant = "default", children, ...props }: R
   return (
     <RadioGroupPrimitive.Item
       data-slot="radio-rows-item"
+      data-variant={variant}
       className={cn(radioRowsItemVariants({ variant }), className)}
       {...props}
     >
@@ -137,6 +138,8 @@ function RadioRowsItemDescription({ className, children, ...props }: RadioRowsIt
       className={cn(
         "text-sm font-medium leading-none",
         "text-muted-foreground",
+        // the default variant fills the checked row with the foreground colour, so its description flips with it
+        "group-data-[variant=default]:group-data-[state=checked]:text-background/80",
         "transition-colors duration-300",
         className,
       )}

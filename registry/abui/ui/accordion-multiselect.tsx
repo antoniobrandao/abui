@@ -111,7 +111,7 @@ function AccordionMultiselectTrigger({
       <AccordionPrimitive.Trigger
         data-slot="accordion-multiselect-trigger"
         className={cn(
-          "flex flex-1 items-center justify-between py-2 font-semibold text-base transition-all hover:no-underline [&[data-state=open]>svg]:rotate-180 cursor-pointer",
+          "flex flex-1 items-center justify-between rounded-sm py-2 font-semibold text-base transition-all hover:no-underline [&[data-state=open]>svg]:rotate-180 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ring-offset-background",
           className,
         )}
         {...props}
@@ -157,11 +157,29 @@ function AccordionMultiselectOption({
 }: AccordionMultiselectOptionProps) {
   const { selectedValues, onSelectionChange } = useAccordionMultiselect()
   const isSelected = selectedValues.includes(value)
+  const labelId = React.useId()
 
   const handleClick = (e: React.MouseEvent<HTMLDivElement>) => {
     onSelectionChange(value, !isSelected)
     onClick?.(e)
   }
+
+  // Without a visible checkbox the row itself is the control: expose it as a checkbox and make it keyboard operable.
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === " " || e.key === "Enter") {
+      e.preventDefault()
+      onSelectionChange(value, !isSelected)
+    }
+  }
+  const rowControlProps = showCheckbox
+    ? {}
+    : {
+        role: "checkbox",
+        "aria-checked": isSelected,
+        "aria-labelledby": labelId,
+        tabIndex: 0,
+        onKeyDown: handleKeyDown,
+      }
 
   return (
     <div
@@ -170,9 +188,11 @@ function AccordionMultiselectOption({
       className={cn(
         "flex items-start space-x-3 rounded-md group cursor-pointer transition-all border border-transparent",
         "hover:border-foreground/10 data-[state=checked]:bg-foreground/6",
+        "outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ring-offset-background",
         className,
       )}
       onClick={handleClick}
+      {...rowControlProps}
       {...props}
     >
       {showCheckbox && (
@@ -182,17 +202,20 @@ function AccordionMultiselectOption({
             checked={isSelected}
             onCheckedChange={checked => onSelectionChange(value, checked as boolean)}
             onClick={e => e.stopPropagation()}
+            aria-labelledby={labelId}
             className={cn(
               "peer h-4 w-4 shrink-0 rounded-[3px] border border-primary ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground",
             )}
           >
             <CheckboxPrimitive.Indicator className={cn("flex items-center justify-center text-current")}>
-              <Check className="h-4 w-4" />
+              <Check className="h-4 w-4" aria-hidden="true" />
             </CheckboxPrimitive.Indicator>
           </CheckboxPrimitive.Root>
         </div>
       )}
-      <div className="flex-1">{children}</div>
+      <div id={labelId} className="flex-1">
+        {children}
+      </div>
     </div>
   )
 }

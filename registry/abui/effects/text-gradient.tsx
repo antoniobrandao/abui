@@ -56,6 +56,7 @@ const TextGradient = React.forwardRef<HTMLSpanElement, TextGradientProps>(
     return (
       <span
         ref={ref}
+        data-slot="text-gradient"
         className={cn(
           "relative inline-block bg-clip-text text-transparent",
           "[background-repeat:no-repeat,padding-box]",
@@ -69,6 +70,12 @@ const TextGradient = React.forwardRef<HTMLSpanElement, TextGradientProps>(
             @keyframes text-gradient-shift {
               from { background-position: 100% center; }
               to { background-position: 0% center; }
+            }
+            @media (prefers-reduced-motion: reduce) {
+              [data-slot="text-gradient"] {
+                animation: none !important;
+                background-position: 50% center;
+              }
             }
           `}
         </style>

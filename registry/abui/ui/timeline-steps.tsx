@@ -53,7 +53,9 @@ const timelineStepsItemVariants = cva("relative flex flex-col", {
       default: "",
       completed: "",
       current: "",
-      upcoming: "opacity-60",
+      // dim the marker, not the text: descriptions must stay readable (WCAG 1.4.3)
+      upcoming:
+        "[&_[data-slot=timeline-steps-icon]]:opacity-60 [&_[data-slot=timeline-steps-title]]:text-muted-foreground",
     },
   },
   defaultVariants: {
@@ -145,7 +147,7 @@ const timelineStepsIconVariants = cva(
         default: "border-border text-muted-foreground",
         primary: "border-primary bg-primary text-primary-foreground",
         secondary: "border-secondary bg-secondary text-secondary-foreground",
-        destructive: "border-destructive bg-destructive text-destructive-foreground",
+        destructive: "border-destructive bg-destructive text-background",
         outline: "border-border bg-background text-foreground",
       },
     },

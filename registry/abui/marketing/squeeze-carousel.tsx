@@ -819,7 +819,8 @@ function SqueezeCarousel({
         data-slot="squeeze-carousel"
         data-active-index={activeIndex}
         aria-roledescription="carousel"
-        aria-labelledby={titleId}
+        // an explicit aria-label wins, so several carousels with the same title stay distinguishable
+        aria-labelledby={props["aria-label"] ? undefined : titleId}
         className={cn("flex w-full flex-col gap-8", className)}
         style={
           {
@@ -1115,7 +1116,7 @@ function SqueezeCarouselDetailCopy({ className, style, ...props }: SqueezeCarous
   return (
     <div
       data-slot="squeeze-carousel-detail-copy"
-      className={cn(!mobile && "pr-28 lg:max-w-[calc(460px*16/9)] lg:pr-0", className)}
+      className={cn("text-pretty", !mobile && "pr-28 lg:max-w-[calc(460px*16/9)] lg:pr-0", className)}
       style={mobile && !prefersReducedMotion ? { ...fadeWithScrollStyle, ...style } : style}
       {...props}
     />
@@ -1123,7 +1124,7 @@ function SqueezeCarouselDetailCopy({ className, style, ...props }: SqueezeCarous
 }
 
 const headingSmClassName =
-  "inline text-[1.125rem] font-light leading-[1.25] tracking-[-0.01em] sm:text-[1.25rem] sm:leading-[1.12] lg:text-[1.375rem] lg:leading-[1.1]"
+  "inline text-[1.125rem] font-light leading-[1.3] tracking-[-0.01em] sm:text-[1.25rem] lg:text-[1.375rem]"
 
 export interface SqueezeCarouselDetailTitleProps extends React.ComponentProps<"h3"> {
   asChild?: boolean

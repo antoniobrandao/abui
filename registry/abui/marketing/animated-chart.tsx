@@ -137,7 +137,7 @@ function AnimatedChartColumn({
       <div data-slot="animated-charts-column-title-wrapper" className="absolute top-0 left-0 right-0 p-2 px-3">
         <span
           data-slot="animated-charts-column-title"
-          className={cn("text-base font-normal text-foreground/50", globalTitleClassName, columnTitleClassName)}
+          className={cn("text-base font-normal text-muted-foreground", globalTitleClassName, columnTitleClassName)}
         >
           {title}
         </span>

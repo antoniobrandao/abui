@@ -10,7 +10,7 @@ function ColorSwatchSelectorRoot({ className, ...props }: React.ComponentProps<t
     <RadioGroupPrimitive.Root
       data-slot="color-swatch-selector-root"
       className={cn(
-        "flex items-center justify-between gap-4 py-3 bg-muted dark:bg-muted/60 p-3 pl-5 rounded-full",
+        "flex flex-wrap items-center justify-between gap-4 py-3 bg-muted dark:bg-muted/60 p-3 pl-5 rounded-[2rem]",
         className,
       )}
       {...props}
@@ -36,7 +36,11 @@ function ColorSwatchSelectorLabel({ className, value, ...props }: ColorSwatchSel
 
 function ColorSwatchSelectorContent({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
   return (
-    <div data-slot="color-swatch-selector-content" className={cn("flex items-center gap-2", className)} {...props} />
+    <div
+      data-slot="color-swatch-selector-content"
+      className={cn("flex flex-wrap items-center gap-2", className)}
+      {...props}
+    />
   )
 }
 
@@ -49,6 +53,8 @@ function ColorSwatchSelectorItem({ className, value, ...props }: ColorSwatchSele
     <RadioGroupPrimitive.Item
       data-slot="color-swatch-selector-item"
       value={value}
+      // swatches have no visible text: name them by their colour unless the consumer passes a friendlier aria-label
+      aria-label={value}
       className={cn(
         "group relative h-8 w-8 shrink-0 cursor-pointer rounded-full outline-none transition-all",
         "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",

@@ -153,11 +153,12 @@ const PointItem = ({
   const barHeightPercentage = getBarPercentageHeight(scrollProgress, thresholdStart, thresholdEnd)
   const isActive = barHeightPercentage > 0
   return (
-    <div className={cn("flex flex-col interactive w-full", active ? "opacity-100" : "opacity-50")}>
+    // Inactive items dim to 60% once (not nested), which keeps their text above 4.5:1 in both themes.
+    <div className="flex flex-col interactive w-full" data-active={active}>
       <div className="w-full">
-        <h3 className={cn(defaultTitleClass, "mb-4 ml-5", isActive ? "opacity-100" : "opacity-50")}>{number}</h3>
+        <p className={cn(defaultTitleClass, "mb-4 ml-5", isActive ? "opacity-100" : "opacity-60")}>{number}</p>
       </div>
-      <div className="w-full flex relative left-[16px]">
+      <div className="w-full flex relative pl-4">
         <div className="w-[70px] flex items-start justify-center relative">
           <div className="h-full w-[2px] bg-foreground/10 absolute top-0 left-[50%] -translate-x-1/2" />
           <div
@@ -165,10 +166,10 @@ const PointItem = ({
             style={{ height: `${barHeightPercentage}%` }}
           />
         </div>
-        <div className="w-[calc(100% - 40px)] pl-4">
+        <div className="min-w-0 flex-1 px-4">
           <div className="flex flex-col gap-1">
-            <h3 className={cn(defaultTitleClass, isActive ? "opacity-100" : "opacity-50")}>{title}</h3>
-            <p className={cn(defaultDescriptionClass, isActive ? "opacity-100" : "opacity-50")}>{description}</p>
+            <h3 className={cn(defaultTitleClass, isActive ? "opacity-100" : "opacity-60")}>{title}</h3>
+            <p className={cn(defaultDescriptionClass, isActive ? "opacity-100" : "opacity-60")}>{description}</p>
           </div>
         </div>
       </div>

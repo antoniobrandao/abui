@@ -8,7 +8,9 @@ import {
   DragOverlay,
   useSensor,
   useSensors,
-  PointerSensor,
+  MouseSensor,
+  TouchSensor,
+  KeyboardSensor,
   closestCenter,
   useDraggable,
   useDroppable,
@@ -39,6 +41,8 @@ export interface TimelineConfig {
   endHour: number
   snapIntervalMinutes?: number
   columnWidth?: number
+  /** Lower bound for the horizontal scale. Below it the grid scrolls instead of squeezing slots together (default 1). */
+  minPixelsPerMinute?: number
 }
 
 /* ============================================================================
@@ -144,7 +148,8 @@ export function TimelineProvider({
 
   // Calculate timeline dimensions
   const totalMinutes = (config.endHour - config.startHour) * 60
-  const basePixelsPerMinute = viewportWidth > 0 ? viewportWidth / totalMinutes : 10
+  const minPixelsPerMinute = config.minPixelsPerMinute ?? 1
+  const basePixelsPerMinute = viewportWidth > 0 ? Math.max(viewportWidth / totalMinutes, minPixelsPerMinute) : 10
   const pixelsPerMinute = basePixelsPerMinute * (100 / percentageInView)
   const timelineWidth = totalMinutes * pixelsPerMinute
 
@@ -198,9 +203,15 @@ export function Timeline({ slots, rows, children, className }: TimelineProps) {
   const [mousePosition, setMousePosition] = useState<{ x: number; y: number } | null>(null)
 
   const sensors = useSensors(
-    useSensor(PointerSensor, {
+    useSensor(MouseSensor, {
       activationConstraint: { distance: 8 },
     }),
+    // Touch: press and hold to pick a slot up, so a plain swipe still scrolls the timeline and the page.
+    useSensor(TouchSensor, {
+      activationConstraint: { delay: 200, tolerance: 8 },
+    }),
+    // Space/Enter picks a slot up, arrow keys move it, Space/Enter drops, Escape cancels.
+    useSensor(KeyboardSensor),
   )
 
   const snapInterval = config.snapIntervalMinutes || 15
@@ -639,7 +650,7 @@ export function TimelineSlot({ slot, children, className, asChild, ...props }: T
   )
 
   return (
-    <div ref={setNodeRef} {...listeners} {...attributes} className="absolute" style={style}>
+    <div ref={setNodeRef} {...listeners} {...attributes} className="absolute touch-manipulation" style={style}>
       {/* Always render slot content normally */}
       {slotContent}
 
