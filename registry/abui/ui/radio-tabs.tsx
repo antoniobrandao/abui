@@ -64,8 +64,8 @@ const radioTabsItemVariants = cva(
           "hover:border-muted-foreground/30",
         ],
         outline_highlight: [
-          "data-[state=checked]:bg-blue-500/5 dark:data-[state=checked]:bg-blue-500/10",
-          "data-[state=checked]:border data-[state=checked]:border-blue-500",
+          "data-[state=checked]:bg-primary/5 dark:data-[state=checked]:bg-primary/10",
+          "data-[state=checked]:border data-[state=checked]:border-primary",
           "hover:bg-muted/50",
         ],
         primary: [
@@ -74,9 +74,9 @@ const radioTabsItemVariants = cva(
           "hover:bg-muted/50",
         ],
         highlight: [
-          "data-[state=checked]:bg-blue-500 dark:data-[state=checked]:bg-blue-500",
+          "data-[state=checked]:bg-primary dark:data-[state=checked]:bg-primary",
           "data-[state=checked]:!text-white/100",
-          // "data-[state=checked]:border data-[state=checked]:border-blue-500",
+          // "data-[state=checked]:border data-[state=checked]:border-primary",
           "border-none",
           "hover:bg-muted/50",
         ],

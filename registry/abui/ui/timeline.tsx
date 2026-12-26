@@ -502,7 +502,7 @@ export function TimelineRow({
       data-state={isHovered ? (isValidDrop ? "hover-valid" : "hover-invalid") : "idle"}
       className={cn(
         "flex border-b h-12",
-        isHovered && isValidDrop && "ring-2 ring-inset ring-blue-500",
+        isHovered && isValidDrop && "ring-2 ring-inset ring-primary",
         isHovered && !isValidDrop && "ring-2 ring-inset ring-red-500",
         className,
       )}
